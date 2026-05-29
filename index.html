@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GMD MENDESAIN - Premium PixelLab PLP Collection</title>
+    <!-- Google Fonts: Poppins & JetBrains Mono untuk Cyber Feel -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cyber: {
+                            black: '#0a0b0d',
+                            dark: '#12141c',
+                            gray: '#1e2230',
+                            neon: '#39FF14',
+                            neonDim: '#2bc410',
+                            textGray: '#a0aec0'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    boxShadow: {
+                        'neon-sm': '0 0 10px rgba(57, 255, 20, 0.2)',
+                        'neon-md': '0 0 20px rgba(57, 255, 20, 0.4)',
+                        'neon-lg': '0 0 35px rgba(57, 255, 20, 0.6)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0b0d;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #39FF14;
+            border-radius: 4px;
+            border: 2px solid #0a0b0d;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #2bc410;
+        }
+
+        /* Glassmorphism Classes */
+        .glass-nav {
+            background: rgba(10, 11, 13, 0.75);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(57, 255, 20, 0.15);
+        }
+        .glass-card {
+            background: rgba(30, 34, 48, 0.4);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .glass-card:hover {
+            border-color: rgba(57, 255, 20, 0.4);
+            box-shadow: 0 10px 30px -10px rgba(5a, 255, 20, 0.15), 0 0 20px rgba(57, 255, 20, 0.1);
+        }
+
+        /* Button Shine Animation */
+        .btn-shine {
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-shine::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -60%;
+            width: 30%;
+            height: 200%;
+            background: rgba(255, 255, 255, 0.25);
+            transform: rotate(25deg);
+            transition: none;
+        }
+        .btn-shine:hover::after {
+            left: 120%;
+            transition: all 0.6s ease-in-out;
+        }
+
+        /* Neon Text Glow */
+        .text-neon-glow {
+            text-shadow: 0 0 10px rgba(57, 255, 20, 0.3);
+        }
+
+        /* Image Smooth Fade Load */
+        .img-fade {
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+        }
+        .img-fade.loaded {
+            opacity: 1;
+        }
+
+        /* Floating Animation for App Card Glow */
+        @keyframes pulseGlow {
+            0%, 100% {
+                box-shadow: 0 0 15px rgba(57, 255, 20, 0.2), inset 0 0 15px rgba(57, 255, 20, 0.05);
+            }
+            50% {
+                box-shadow: 0 0 30px rgba(57, 255, 20, 0.45), inset 0 0 20px rgba(57, 255, 20, 0.1);
+            }
+        }
+        .pulse-neon-card {
+            animation: pulseGlow 4s infinite ease-in-out;
+            border: 1px solid rgba(57, 255, 20, 0.25);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body class="bg-cyber-black text-white font-sans selection:bg-cyber-neon selection:text-black overflow-x-hidden">
+
+    <!-- NAVBAR / HEADER -->
+    <header class="fixed top-0 left-0 w-full z-50 glass-nav transition-all duration-300" id="mainHeader">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Left Side: Logo and Title -->
+                <div class="flex items-center space-x-3">
+                    <div class="relative group">
+                        <div class="absolute -inset-0.5 bg-cyber-neon rounded-full blur opacity-50 group-hover:opacity-100 transition duration-300"></div>
+                        <img id="webLogo" src="https://i.imgur.com/0GmmSQD.jpeg" alt="Logo GMD MENDESAIN" class="relative w-12 h-12 rounded-full object-cover border border-cyber-neon/40 shadow-neon-sm">
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-bold text-xl tracking-wider text-white font-mono flex items-center">
+                            GMD <span class="text-cyber-neon ml-1.5 text-neon-glow">MENDESAIN</span>
+                        </span>
+                        <span class="text-[10px] uppercase tracking-widest text-cyber-textGray font-semibold -mt-1">
+                            Premium PLP Collection
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Right Side: Navigation Links & Action Button -->
+                <nav class="hidden md:flex items-center space-x-8 text-sm font-medium">
+                    <a href="#hero" class="text-white hover:text-cyber-neon transition-colors duration-200">Beranda</a>
+                    <a href="#download-apk" class="text-cyber-textGray hover:text-cyber-neon transition-colors duration-200">PixelLab Premium</a>
+                    <a href="#gallery" class="text-cyber-textGray hover:text-cyber-neon transition-colors duration-200">Koleksi PLP</a>
+                </nav>
+
+                <div class="flex items-center space-x-4">
+                    <a href="#gallery" class="hidden sm:inline-flex items-center justify-center px-4 py-2 text-xs font-semibold uppercase tracking-wider text-black bg-cyber-neon hover:bg-white rounded border border-transparent hover:shadow-neon-sm transition-all duration-300 btn-shine">
+                        <i class="fa-solid fa-layer-group mr-2"></i> Jelajahi PLP
+                    </a>
+                    
+                    <!-- Mobile Hamburger Menu Button -->
+                    <button id="mobileMenuBtn" class="md:hidden text-cyber-textGray hover:text-cyber-neon p-2 focus:outline-none" aria-label="Toggle Menu">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-cyber-dark/95 border-b border-cyber-neon/15 backdrop-blur-lg px-4 pt-2 pb-4 space-y-2">
+            <a href="#hero" class="block px-3 py-2 rounded text-base font-medium text-white hover:bg-cyber-gray/50 hover:text-cyber-neon transition-all" onclick="toggleMobileMenu()">Beranda</a>
+            <a href="#download-apk" class="block px-3 py-2 rounded text-base font-medium text-cyber-textGray hover:bg-cyber-gray/50 hover:text-cyber-neon transition-all" onclick="toggleMobileMenu()">PixelLab Premium</a>
+            <a href="#gallery" class="block px-3 py-2 rounded text-base font-medium text-cyber-textGray hover:bg-cyber-gray/50 hover:text-cyber-neon transition-all" onclick="toggleMobileMenu()">Koleksi PLP</a>
+            <a href="#gallery" class="block w-full text-center px-3 py-3 rounded text-sm font-bold uppercase tracking-wider text-black bg-cyber-neon hover:bg-white transition-all" onclick="toggleMobileMenu()">
+                <i class="fa-solid fa-layer-group mr-2"></i> Jelajahi PLP
+            </a>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="hero" class="relative pt-32 pb-20 md:pt-40 md:pb-28 overflow-hidden flex items-center">
+        <!-- Tech Decorative Background Elements -->
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(57,255,20,0.06),transparent_45%)] pointer-events-none"></div>
+        <div class="absolute -top-40 -left-40 w-96 h-96 bg-cyber-neon/5 rounded-full blur-3xl pointer-events-none"></div>
+        
+        <!-- Grid overlay -->
+        <div class="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.005)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.005)_1px,transparent_1px)] bg-[size:40px_40px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Text Content Left -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center space-x-2 px-3 py-1 bg-cyber-neon/10 border border-cyber-neon/30 rounded-full text-xs text-cyber-neon tracking-wide uppercase font-semibold font-mono animate-pulse">
+                        <span class="w-2 h-2 rounded-full bg-cyber-neon"></span>
+                        <span>CYBER MINIMALIS PREMIUM HUB</span>
+                    </div>
+                    
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
+                        Platform Kreatif Desain <br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyber-neon to-white text-neon-glow">
+                            File PLP PixelLab
+                        </span>
+                    </h1>
+                    
+                    <p class="text-cyber-textGray text-base sm:text-lg max-w-xl mx-auto lg:mx-0 font-light leading-relaxed">
+                        Koleksi template PLP PixelLab kualitas premium, modern, dan sangat mudah diedit untuk kebutuhan desain media sosial, promosi, dakwah, hingga komersial Anda.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#gallery" class="w-full sm:w-auto px-8 py-4 text-sm font-bold uppercase tracking-wider text-black bg-cyber-neon hover:bg-white rounded hover:shadow-neon-md transition-all duration-300 btn-shine text-center">
+                            <i class="fa-solid fa-download mr-2"></i> Unduh File PLP
+                        </a>
+                        <a href="#download-apk" class="w-full sm:w-auto px-8 py-4 text-sm font-bold uppercase tracking-wider text-white bg-cyber-gray hover:bg-cyber-gray/80 rounded border border-cyber-neon/20 hover:border-cyber-neon/50 transition-all duration-300 text-center">
+                            <i class="fa-solid fa-mobile-screen-button mr-2"></i> Get PixelLab Premium
+                        </a>
+                    </div>
+
+                    <!-- Micro stats banner -->
+                    <div class="grid grid-cols-3 gap-4 pt-8 border-t border-cyber-gray max-w-md mx-auto lg:mx-0">
+                        <div class="text-center lg:text-left">
+                            <div class="text-xl sm:text-2xl font-bold font-mono text-cyber-neon">100+</div>
+                            <div class="text-xs text-cyber-textGray uppercase tracking-wider mt-1">PLP Premium</div>
+                        </div>
+                        <div class="text-center lg:text-left border-x border-cyber-gray px-4">
+                            <div class="text-xl sm:text-2xl font-bold font-mono text-cyber-neon">Free</div>
+                            <div class="text-xs text-cyber-textGray uppercase tracking-wider mt-1">Aplikasi Premium</div>
+                        </div>
+                        <div class="text-center lg:text-left">
+                            <div class="text-xl sm:text-2xl font-bold font-mono text-cyber-neon">HD</div>
+                            <div class="text-xs text-cyber-textGray uppercase tracking-wider mt-1">Asset Berkualitas</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Visual Element Right -->
+                <div class="lg:col-span-5 flex justify-center lg:justify-end relative">
+                    <div class="relative w-72 h-72 sm:w-80 sm:h-80 md:w-96 md:h-96">
+                        <!-- Neon Glowing Rings -->
+                        <div class="absolute inset-0 border border-cyber-neon/10 rounded-full animate-[spin_12s_linear_infinite]"></div>
+                        <div class="absolute inset-4 border-2 border-dashed border-cyber-neon/20 rounded-full animate-[spin_20s_linear_infinite_reverse]"></div>
+                        <div class="absolute inset-10 bg-gradient-to-br from-cyber-neon/10 to-transparent rounded-full blur-xl animate-pulse"></div>
+                        
+                        <!-- Floating Device Mockup / Logo representation -->
+                        <div class="absolute inset-0 flex items-center justify-center p-6">
+                            <div class="relative bg-cyber-gray/40 border border-cyber-neon/20 p-6 rounded-2xl backdrop-blur-md hover:border-cyber-neon/60 transition-all duration-500 shadow-2xl group w-full max-w-[280px]">
+                                <div class="absolute -top-4 -right-4 bg-cyber-neon text-black text-[10px] font-bold px-2.5 py-1 rounded-full font-mono uppercase tracking-wider shadow-neon-sm">
+                                    VERIFIED
+                                </div>
+                                <div class="flex items-center space-x-3 mb-4">
+                                    <img src="https://i.imgur.com/0GmmSQD.jpeg" alt="GMD Logo" class="w-10 h-10 rounded-full object-cover border border-cyber-neon/30">
+                                    <div>
+                                        <h4 class="font-bold text-xs font-mono">GMD MENDESAIN</h4>
+                                        <p class="text-[9px] text-cyber-neon uppercase tracking-widest font-bold">CYBER ENGINE v1.2</p>
+                                    </div>
+                                </div>
+                                <div class="space-y-2">
+                                    <div class="h-2 w-full bg-cyber-neon/10 rounded overflow-hidden">
+                                        <div class="h-full bg-cyber-neon w-4/5 animate-pulse"></div>
+                                    </div>
+                                    <div class="h-2 w-2/3 bg-cyber-neon/10 rounded overflow-hidden">
+                                        <div class="h-full bg-cyber-neon w-1/2 animate-pulse"></div>
+                                    </div>
+                                    <div class="h-2 w-1/3 bg-cyber-neon/10 rounded overflow-hidden">
+                                        <div class="h-full bg-cyber-neon w-3/4 animate-pulse"></div>
+                                    </div>
+                                </div>
+                                <div class="mt-4 pt-3 border-t border-cyber-neon/15 flex justify-between items-center text-[10px] text-cyber-textGray font-mono">
+                                    <span>SYSTEM READY</span>
+                                    <span class="text-cyber-neon">ONLINE</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION DOWNLOAD PIXELLAB PREMIUM -->
+    <section id="download-apk" class="py-20 relative bg-cyber-dark/40 border-y border-cyber-gray">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_bottom_left,rgba(57,255,20,0.04),transparent_40%)] pointer-events-none"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <h2 class="text-3xl font-extrabold tracking-tight font-mono">
+                    <span class="text-cyber-neon text-neon-glow">&lt;</span> APLIKASI UTAMA <span class="text-cyber-neon text-neon-glow">&gt;</span>
+                </h2>
+                <p class="text-cyber-textGray mt-3 text-sm tracking-wider uppercase font-light">Butuh aplikasi editornya? Unduh versi premium terlengkap di bawah ini</p>
+            </div>
+
+            <!-- Big Premium Card Container -->
+            <div id="premiumAppContainer" class="max-w-4xl mx-auto">
+                <!-- Generates dynamically via JS for state control, but styled here for initial layout structure -->
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION GALLERY KOLEKSI FILE PLP -->
+    <section id="gallery" class="py-20 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Header Section with Title & Controls -->
+            <div class="flex flex-col md:flex-row md:items-end md:justify-between mb-12 gap-6">
+                <div>
+                    <div class="flex items-center space-x-2 text-cyber-neon text-sm font-mono tracking-widest uppercase mb-1">
+                        <span class="inline-block w-4 h-[1px] bg-cyber-neon"></span>
+                        <span>Premium Templates</span>
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold font-mono tracking-tight">
+                        GALLERY FILE <span class="text-cyber-neon text-neon-glow">PLP</span>
+                    </h2>
+                </div>
+
+                <!-- Controls: Search & Category Filters -->
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 w-full md:w-auto">
+                    <!-- Search Box -->
+                    <div class="relative flex-grow sm:flex-grow-0 sm:w-64">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 pointer-events-none text-cyber-textGray hover:text-cyber-neon">
+                            <i class="fa-solid fa-magnifying-glass text-xs"></i>
+                        </span>
+                        <input type="text" id="searchInput" placeholder="Cari poster, template..." class="w-full pl-10 pr-4 py-2.5 bg-cyber-gray/40 border border-cyber-neon/20 focus:border-cyber-neon/80 rounded text-sm text-white focus:outline-none focus:ring-1 focus:ring-cyber-neon/50 placeholder:text-cyber-textGray transition-all duration-300 font-mono">
+                    </div>
+
+                    <!-- Category Menu Filter Tabs -->
+                    <div class="flex bg-cyber-gray/30 p-1.5 rounded border border-cyber-gray/80 select-none">
+                        <button onclick="filterCategory('semua')" id="btn-filter-semua" class="flex-1 sm:flex-none px-4 py-1.5 text-xs font-bold uppercase tracking-wider rounded font-mono transition-all duration-300 bg-cyber-neon text-black">
+                            Semua
+                        </button>
+                        <button onclick="filterCategory('gratis')" id="btn-filter-gratis" class="flex-1 sm:flex-none px-4 py-1.5 text-xs font-bold uppercase tracking-wider rounded font-mono text-cyber-textGray hover:text-white transition-all duration-300">
+                            Gratis
+                        </button>
+                        <button onclick="filterCategory('premium')" id="btn-filter-premium" class="flex-1 sm:flex-none px-4 py-1.5 text-xs font-bold uppercase tracking-wider rounded font-mono text-cyber-textGray hover:text-white transition-all duration-300">
+                            Berbayar
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Loader / Empty State Indicator -->
+            <div id="noResults" class="hidden text-center py-16 bg-cyber-gray/10 rounded-lg border border-dashed border-cyber-gray">
+                <i class="fa-solid fa-folder-open text-4xl text-cyber-textGray mb-4"></i>
+                <h3 class="text-lg font-bold">Template Tidak Ditemukan</h3>
+                <p class="text-sm text-cyber-textGray mt-1">Coba gunakan kata kunci pencarian atau kategori filter lainnya.</p>
+            </div>
+
+            <!-- PLP Gallery Grid -->
+            <div id="plpGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 transition-all duration-500">
+                <!-- PLP Cards will be injected dynamically via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-[#050608] border-t border-cyber-gray/60 py-12 relative overflow-hidden">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_bottom,rgba(57,255,20,0.03),transparent_40%)] pointer-events-none"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6 border-b border-cyber-gray/30 pb-8 mb-8">
+                <!-- Branding -->
+                <div class="flex items-center space-x-3">
+                    <img src="https://i.imgur.com/0GmmSQD.jpeg" alt="Logo GMD MENDESAIN" class="w-10 h-10 rounded-full object-cover border border-cyber-neon/30">
+                    <div class="flex flex-col">
+                        <span class="font-bold text-lg tracking-wider text-white font-mono">
+                            GMD <span class="text-cyber-neon">MENDESAIN</span>
+                        </span>
+                        <span class="text-[9px] uppercase tracking-widest text-cyber-textGray font-semibold -mt-1">
+                            Premium PLP Collection Hub
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Footer nav -->
+                <div class="flex flex-wrap justify-center gap-6 text-xs font-medium text-cyber-textGray uppercase tracking-widest">
+                    <a href="#hero" class="hover:text-cyber-neon transition-colors duration-200">Beranda</a>
+                    <a href="#download-apk" class="hover:text-cyber-neon transition-colors duration-200">PixelLab Premium</a>
+                    <a href="#gallery" class="hover:text-cyber-neon transition-colors duration-200">Koleksi PLP</a>
+                </div>
+
+                <!-- Tech Engine Status -->
+                <div class="flex items-center space-x-2 font-mono text-[10px] text-cyber-textGray bg-cyber-gray/30 px-3.5 py-1.5 rounded border border-cyber-gray">
+                    <span class="w-1.5 h-1.5 rounded-full bg-cyber-neon animate-ping"></span>
+                    <span>CORE REWRITE: VER 2.5</span>
+                </div>
+            </div>
+
+            <div class="flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-cyber-textGray">
+                <p>&copy; 2026 GMD MENDESAIN. All rights reserved.</p>
+                <p class="flex items-center">
+                    Crafted with <i class="fa-solid fa-heart text-red-500 mx-1.5"></i> for Mobile Creators in Indonesia
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT LOGIC & STATE MANAGEMENT -->
+    <script>
+        // ==================================================
+        // STRUKTUR DATA JAVASCRIPT (Mudah Diedit)
+        // ==================================================
+        
+        const logo = "https://i.imgur.com/0GmmSQD.jpeg";
+
+        const appDownload = {
+            title: "PixelLab Premium Gratis",
+            image: "https://i.imgur.com/RjYegwg.png",
+            download: "https://pastelink.net/pixellabpremium",
+            description: "Akses aplikasi PixelLab premium terbaru tanpa iklan, performa kencang, support import font custom, dan semua fitur VIP terbuka gratis."
+        };
+
+        const files = [
+            {
+                title: "Poster Idul Adha Premium",
+                image: "https://i.imgur.com/MVykG8W.jpeg", // Ilustrasi placeholder berkualitas yang dapat disesuaikan
+                download: "https://pastelink.id/2Q8o4Y",
+                description: "Template PLP editable premium untuk menyambut Hari Raya Idul Adha dengan layout estetik dan aset premium.",
+                category: "gratis"
+            },
+            {
+                title: "Poster Hari Lahir Pancasila",
+                image: "https://i.imgur.com/ACheFtT.jpeg", // Ilustrasi placeholder berkualitas
+                download: "https://pastelink.id/92cvtJ",
+                description: "Desain PLP premium modern hari lahir pancasila, sangat mudah dikustomisasi.",
+                category: "gratis"
+            }
+        ];
+
+        // State Management
+        let currentFilter = 'semua';
+        let searchQuery = '';
+
+        // DOM Elements
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mainHeader = document.getElementById('mainHeader');
+        const searchInput = document.getElementById('searchInput');
+
+        // Toggle Mobile Menu
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        function toggleMobileMenu() {
+            mobileMenu.classList.add('hidden');
+        }
+
+        // Change header style on scroll
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 30) {
+                mainHeader.classList.add('py-2', 'shadow-2xl');
+                mainHeader.classList.remove('py-0');
+            } else {
+                mainHeader.classList.remove('py-2', 'shadow-2xl');
+            }
+        });
+
+        // Initialize App & Logo
+        function initializeAppContent() {
+            // Set navbar logo
+            document.getElementById('webLogo').src = logo;
+
+            // Render Premium App Card Section
+            renderAppSection();
+
+            // Render PLP Cards
+            renderPLPCards();
+        }
+
+        // Render Card Download Premium App
+        function renderAppSection() {
+            const container = document.getElementById('premiumAppContainer');
+            
+            container.innerHTML = `
+                <div class="pulse-neon-card glass-card rounded-3xl overflow-hidden p-6 md:p-8 flex flex-col lg:flex-row gap-8 items-center transform transition duration-500 hover:scale-[1.02] relative group">
+                    <!-- Overlay Glow Effect -->
+                    <div class="absolute inset-0 bg-gradient-to-r from-cyber-neon/10 to-transparent pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                    
+                    <!-- Thumbnail Container with 16:9 ratio -->
+                    <div class="w-full lg:w-1/2 aspect-[16/9] rounded-xl overflow-hidden relative border border-cyber-gray/80 shadow-2xl flex-shrink-0 bg-cyber-black flex items-center justify-center">
+                        <div class="absolute inset-0 flex items-center justify-center bg-cyber-gray/30" id="appLoader">
+                            <i class="fa-solid fa-spinner animate-spin text-cyber-neon text-2xl"></i>
+                        </div>
+                        <img 
+                            src="${appDownload.image}" 
+                            alt="${appDownload.title}" 
+                            class="img-fade w-full h-full object-cover transform hover:scale-105 transition-all duration-700"
+                            onload="onImageLoaded(this, 'appLoader')"
+                            onerror="this.src='https://placehold.co/800x450/12141c/39FF14?text=PixelLab+Premium+Promo'; onImageLoaded(this, 'appLoader')"
+                        >
+                    </div>
+
+                    <!-- App Card Details -->
+                    <div class="w-full lg:w-1/2 space-y-4 relative z-10">
+                        <div class="inline-flex items-center space-x-2 px-2.5 py-1 bg-cyber-neon/15 border border-cyber-neon/30 rounded text-[10px] text-cyber-neon font-mono font-bold tracking-widest uppercase">
+                            <i class="fa-solid fa-shield-halved"></i>
+                            <span>PRO VERSION - NO ADS</span>
+                        </div>
+                        <h3 class="text-2xl sm:text-3xl font-extrabold font-mono tracking-tight text-white group-hover:text-cyber-neon transition-colors duration-300">
+                            ${appDownload.title}
+                        </h3>
+                        <p class="text-cyber-textGray text-sm sm:text-base leading-relaxed font-light">
+                            ${appDownload.description}
+                        </p>
+                        
+                        <div class="pt-4 border-t border-cyber-gray/60 flex flex-wrap gap-4 items-center justify-between">
+                            <div class="text-xs text-cyber-textGray font-mono">
+                                <span class="block">Versi: <span class="text-white">v2.1.3 (Terbaru)</span></span>
+                                <span class="block">Ukuran: <span class="text-white">35.4 MB</span></span>
+                            </div>
+                            <a 
+                                href="${appDownload.download}" 
+                                target="_blank" 
+                                class="inline-flex items-center justify-center px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-black bg-cyber-neon hover:bg-white rounded border border-transparent hover:shadow-neon-md transition-all duration-300 btn-shine w-full sm:w-auto text-center"
+                            >
+                                <i class="fa-solid fa-circle-down mr-2 text-sm"></i> Download Aplikasi
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Image Load Handler for smooth fade-in
+        function onImageLoaded(imgElement, loaderId) {
+            imgElement.classList.add('loaded');
+            const loader = document.getElementById(loaderId);
+            if (loader) {
+                loader.classList.add('hidden');
+            }
+        }
+
+        // Filter Category Tab Trigger
+        function filterCategory(category) {
+            currentFilter = category;
+            
+            // Update active state class of tab buttons
+            const categories = ['semua', 'gratis', 'premium'];
+            categories.forEach(cat => {
+                const btn = document.getElementById(`btn-filter-${cat}`);
+                if (cat === category) {
+                    btn.classList.add('bg-cyber-neon', 'text-black');
+                    btn.classList.remove('text-cyber-textGray', 'hover:text-white');
+                } else {
+                    btn.classList.remove('bg-cyber-neon', 'text-black');
+                    btn.classList.add('text-cyber-textGray', 'hover:text-white');
+                }
+            });
+
+            renderPLPCards();
+        }
+
+        // Live Search Input Tracker
+        searchInput.addEventListener('input', (e) => {
+            searchQuery = e.target.value.toLowerCase().trim();
+            renderPLPCards();
+        });
+
+        // Render PLP Cards Grid with filtering and search
+        function renderPLPCards() {
+            const grid = document.getElementById('plpGrid');
+            const noResults = document.getElementById('noResults');
+            
+            // Filter and Search Processing
+            const filteredFiles = files.filter(file => {
+                const matchCategory = currentFilter === 'semua' || file.category === currentFilter;
+                const matchSearch = file.title.toLowerCase().includes(searchQuery) || file.description.toLowerCase().includes(searchQuery);
+                return matchCategory && matchSearch;
+            });
+
+            // Display Empty State if search matches nothing
+            if (filteredFiles.length === 0) {
+                grid.classList.add('hidden');
+                noResults.classList.remove('hidden');
+                return;
+            } else {
+                grid.classList.remove('hidden');
+                noResults.classList.add('hidden');
+            }
+
+            // Map and Render Card
+            grid.innerHTML = filteredFiles.map((file, index) => {
+                const isPremium = file.category === 'premium';
+                const badgeColor = isPremium 
+                    ? 'bg-amber-500/10 border-amber-500/40 text-amber-500' 
+                    : 'bg-cyber-neon/10 border-cyber-neon/40 text-cyber-neon';
+                const badgeIcon = isPremium 
+                    ? '<i class="fa-solid fa-crown mr-1"></i>' 
+                    : '<i class="fa-solid fa-tag mr-1"></i>';
+                const badgeText = isPremium ? 'PREMIUM' : 'GRATIS';
+                
+                const uniqueLoaderId = `loader-${index}`;
+
+                return `
+                    <div class="glass-card rounded-2xl overflow-hidden flex flex-col group opacity-0 translate-y-4 animate-[fadeInUp_0.5s_ease-out_forwards]" style="animation-delay: ${index * 80}ms;">
+                        <!-- PLP Image Thumbnail Container -->
+                        <div class="aspect-video w-full overflow-hidden relative bg-cyber-dark border-b border-cyber-gray flex items-center justify-center">
+                            <div class="absolute inset-0 flex items-center justify-center bg-cyber-gray/30" id="${uniqueLoaderId}">
+                                <i class="fa-solid fa-circle-notch animate-spin text-cyber-neon text-lg"></i>
+                            </div>
+                            
+                            <!-- Category Badge absolute over image -->
+                            <div class="absolute top-3 left-3 z-10 flex items-center px-2.5 py-1 rounded text-[10px] font-bold font-mono border ${badgeColor} backdrop-blur-md">
+                                ${badgeIcon} ${badgeText}
+                            </div>
+                            
+                            <img 
+                                src="${file.image}" 
+                                alt="${file.title}" 
+                                class="img-fade w-full h-full object-cover transform group-hover:scale-105 transition-all duration-500"
+                                onload="onImageLoaded(this, '${uniqueLoaderId}')"
+                                onerror="this.src='https://placehold.co/600x337/12141c/39FF14?text=Template+PLP+GMD'; onImageLoaded(this, '${uniqueLoaderId}')"
+                            >
+                        </div>
+
+                        <!-- Card Info Content -->
+                        <div class="p-5 flex-grow flex flex-col justify-between space-y-4">
+                            <div class="space-y-1.5">
+                                <h3 class="font-bold text-lg text-white group-hover:text-cyber-neon transition-colors duration-300 line-clamp-1">
+                                    ${file.title}
+                                </h3>
+                                <p class="text-cyber-textGray text-xs line-clamp-2 leading-relaxed">
+                                    ${file.description}
+                                </p>
+                            </div>
+
+                            <div class="pt-3 border-t border-cyber-gray/40 flex items-center justify-between">
+                                <span class="text-[10px] font-mono text-cyber-textGray uppercase tracking-wider">
+                                    FILE TYPE: <span class="text-white">.PLP</span>
+                                </span>
+                                
+                                <a 
+                                    href="${file.download}" 
+                                    target="_blank" 
+                                    class="inline-flex items-center justify-center px-4 py-2 text-xs font-bold uppercase tracking-wider rounded transition-all duration-300 text-black bg-cyber-neon hover:bg-white btn-shine"
+                                >
+                                    <i class="fa-solid fa-arrow-up-right-from-square mr-1.5"></i> Download File
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Custom Keyframe Animation Injector (Tailwind doesn't have custom fadeInUp delay easily out-of-the-box)
+        const styleSheet = document.createElement("style");
+        styleSheet.innerText = `
+            @keyframes fadeInUp {
+                0% {
+                    opacity: 0;
+                    transform: translateY(20px);
+                }
+                100% {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+        `;
+        document.head.appendChild(styleSheet);
+
+        // Run application on load
+        window.onload = function() {
+            initializeAppContent();
+        }
+    </script>
+</body>
+</html>
